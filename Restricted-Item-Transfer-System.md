@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 Included as part of ApplianceLib is the ability for you to limit what items that can be placed on a certain appliance. For example, you could make it so that only apples could be placed on your custom counter or only cookable items could be placed on your custom hob.
 
@@ -6,7 +6,7 @@ There are two things you need to do to enable this system:
 1. Attach the `CRestrictedReceiver` property to your appliance
 2. Tell ApplianceLib which items are allowed
 
-## 1. Attaching the `CRestrictedReceiver` property to your appliance
+# 1. Attaching the `CRestrictedReceiver` property to your appliance
 
 First, select an **appliance key**. This is a string value that is designed to identify your appliance. Do note that the fact that this is a `string` opens up the possibility to share the "allowed items" list between multiple appliances.
 
@@ -21,7 +21,7 @@ public override List<IApplianceProperty> Properties => new()
 };
 ```
 
-## 2. Registering allowed items
+# 2. Registering allowed items
 
 There are two ways to register allowed items: by specifying individual items or specifying a process. If you specify a process, all items which have that process will be "allowed." For example, if you specify the "cook" process, all items that can be cooked will be allowed.
 
