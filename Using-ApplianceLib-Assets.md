@@ -1,10 +1,10 @@
 There are two ways to use the assets from ApplianceLib: grabbing them from this Git repository and using them in your own asset bundle or by using the ApplianceLib API. This wiki page will cover the latter.
 
-## Using ApplianceLib Materials
+# Using ApplianceLib Materials
 
 The string names of all of the materials in ApplianceLib can be found `MaterialReferences` (in the `ApplianceLib.Api` namespace). You can then use these strings as arguments to the KitchenLib `Material MaterialUtils.GetCustomMaterial(string materialName)`.
 
-## Using ApplianceLib Models
+# Using ApplianceLib Models
 
 Several models from ApplianceLib can be easily added to your own prefabs using `PrefabBuilder` (in the `ApplianceLib.Api` namespace). This class contains many helper methods (most of which are extension methods) to attach certain models to your prefabs. Here are some examples:
 ```
