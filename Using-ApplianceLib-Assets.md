@@ -1,5 +1,4 @@
-## Overview
-There are two ways to use the assets from ApplianceLib: grabbing them from this Git repository or by using the ApplianceLib API. This wiki page will cover the latter.
+There are two ways to use the assets from ApplianceLib: grabbing them from this Git repository and using them in your own asset bundle or by using the ApplianceLib API. This wiki page will cover the latter.
 
 ## Using ApplianceLib Materials
 
