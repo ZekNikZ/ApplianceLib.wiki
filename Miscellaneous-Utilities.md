@@ -1,0 +1,2 @@
+# `CPreventUseWhenEmpty`
+The `CPreventUseWhenEmpty` appliance property will prevent players from interacting with an appliance when it's `CItemHolder` is empty. This is useful for blender-like appliances which you don't want to let players turn on unless there is an item stored in it first.
