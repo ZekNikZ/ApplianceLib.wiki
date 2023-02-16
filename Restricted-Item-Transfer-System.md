@@ -37,7 +37,7 @@ RestrictedItemTransfers.AllowProcess(string applianceKey, int processId);
 ```
 In addition, you can use the `RestrictedItemTransfers.IsAllowed(string applianceKey, int itemId)` to check if a specific item is allowed.
 
-**Note: you must call these methods before the GameData is built, such as your mod's `PostActivate` or your item's/process' `OnRegister`.** For example, here is how I have the blender's "blend" process set up:
+**Note: you must call these methods before the GameData is built, such as your mod's `OnPostActivate` or your item's/process' `OnRegister`.** For example, here is how I have the blender's "blend" process set up:
 ```cs
 public class BlendProcess : ModProcess
 {
