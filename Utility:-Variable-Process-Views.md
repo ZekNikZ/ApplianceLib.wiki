@@ -53,14 +53,14 @@ Simply attach and configure a `VariableProcessView` on your prefab. How you do t
 protected override void OnRegister(GameDataObject gdo)
 {
     //...
-    Prefab.AddComponent<HoldPointContainer>();
+    var holdPoint = Prefab.AddComponent<HoldPointContainer>();
     var view = Prefab.AddComponent<VariableProcessView>();
     
     // Set the animator to have your prefab animate when the variable process changes
     view.Animator = prefab.GetComponent<Animator>();
 
     // Set the hold points to have the position where items are stored change when the variable process changes
-    view.HoldPointContainer = prefab.GetComponent<HoldPointContainer>();
+    view.HoldPointContainer = holdPoint;
     view.HoldPoints = new()
     {
         prefab.GetChildFromPath("TeaDispenser1/HoldPoint1").transform,
