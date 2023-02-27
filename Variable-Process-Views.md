@@ -9,14 +9,13 @@ There are two things you need to do to enable this system for your custom applia
 
 # 1. Attach the `CVariableProcessContainer` property to your appliance
 
-In the `Properties` property of your `CustomAppliance`, add `CVariableProcessContainer` (part of the `ApplianceLib.Api` namespace), making sure to specify the number of options as `Max` (for example, if you have 4 processes that you swap between, set `Max` to 4). For example:
+In the `Properties` property of your `CustomAppliance`, add `CVariableProcessContainer` (part of the `ApplianceLib.Api` namespace). For example:
 ```cs
 public override List<IApplianceProperty> Properties => new()
 {
     new CVariableProcessContainer
     {
         Current = 0, // set this to the initial value
-        Max = 3 // set this to total number of variable processes
     }
 };
 ```
@@ -25,21 +24,26 @@ public override List<IApplianceProperty> Properties => new()
 
 Next you need to tell ApplianceLib which processes are variable. To do this, make your `CustomAppliance` extend `IVariableProcessAppliance` and implement the `VariableApplianceProcesses` property. For example, here is the how the Tea Dispenser from _DrinkUp!_ implements its variable processes:
 ```cs
-public override List<VariableApplianceProcess> VariableApplianceProcesses => new()
-{
-    new VariableApplianceProcess
-    {
-        Items = new ItemList(Refs.Cup.ID, Refs.MilkInCup.ID), // the list of items that these processes can be used on
-        Processes = new() // the processes to swap between
+        public List<Appliance.ApplianceProcesses> VariableApplianceProcesses => new()
         {
-            Refs.DispenseBlackTeaApplianceProcess,
-            Refs.DispenseMatchaTeaApplianceProcess,
-            Refs.DispenseTaroTeaApplianceProcess
-        }
-    }
-};
+            new()
+            {
+                Process = Refs.DispenseBlackTea,
+                Speed = 1.25f
+            },
+            new()
+            {
+                Process = Refs.DispenseMatchaTea,
+                Speed = 1.25f
+            },
+            new()
+            {
+                Process = Refs.DispenseTaroTea,
+                Speed = 1.25f
+            }
+        };
 ```
-Note: due to technical limitations, there is currently no way for variable processes to be applied to _all_ possible items. For now, you will need to specify each item individually.
+Note this list is just a list of normal appliance processes, so you apply them the same.
 
 # 3. Attach the view to your prefab (optional)
 The final step is to attach the `VariableProcessView`. **You only need to do this step if you want to apply an animation or move the hold point when the variable process changes.**
@@ -61,7 +65,6 @@ internal class TeaProviderProcessView : VariableProcessView
             prefab.GetChildFromPath("TeaDispenser2/HoldPoint2").transform,
             prefab.GetChildFromPath("TeaDispenser3/HoldPoint3").transform,
         };
-        HoldPointContainer.HoldPoint = HoldPoints.First();
     }
 }
 
