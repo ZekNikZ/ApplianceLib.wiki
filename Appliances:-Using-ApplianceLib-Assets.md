@@ -6,7 +6,7 @@ The string names of all of the materials in ApplianceLib can be found `MaterialR
 
 # Using ApplianceLib Models
 
-Several models from ApplianceLib can be easily added to your own prefabs using `PrefabBuilder` (in the `ApplianceLib.Api` namespace). This class contains many helper methods (most of which are extension methods) to attach certain models to your prefabs. Here are some examples:
+Several models from ApplianceLib can be easily added to your own prefabs using `PrefabBuilder` (in the `ApplianceLib.Api` namespace). This class contains many helper methods (most of which are also extension methods) to attach certain models to your prefabs. Here are some examples:
 ```
 prefab.AttachMixingBowl() - adds the model for the mixing bowl to your prefab
 prefab.AttachBlenderCup() - adds the model for the blender cup to your prefab
