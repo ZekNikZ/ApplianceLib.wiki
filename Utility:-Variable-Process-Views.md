@@ -50,29 +50,22 @@ The final step is to attach the `VariableProcessView`. **You only need to do thi
 
 Simply attach and configure a `VariableProcessView` on your prefab. How you do this will look different for your use case, but as an example, here is how I do it in _DrinkUp!_:
 ```cs
-internal class TeaProviderProcessView : VariableProcessView
-{
-    internal void Setup(GameObject prefab)
-    {
-        // Set the animator to have your prefab animate when the variable process changes
-        Animator = prefab.GetComponent<Animator>();
-
-        // Set the hold points to have the position where items are stored change when the variable process changes
-        HoldPointContainer = prefab.GetComponent<HoldPointContainer>();
-        HoldPoints = new()
-        {
-            prefab.GetChildFromPath("TeaDispenser1/HoldPoint1").transform,
-            prefab.GetChildFromPath("TeaDispenser2/HoldPoint2").transform,
-            prefab.GetChildFromPath("TeaDispenser3/HoldPoint3").transform,
-        };
-    }
-}
-
 protected override void OnRegister(GameDataObject gdo)
 {
     //...
     Prefab.AddComponent<HoldPointContainer>();
-    var view = Prefab.AddComponent<TeaProviderProcessView>();
-    view.Setup(Prefab);
+    var view = Prefab.AddComponent<VariableProcessView>();
+    
+    // Set the animator to have your prefab animate when the variable process changes
+    view.Animator = prefab.GetComponent<Animator>();
+
+    // Set the hold points to have the position where items are stored change when the variable process changes
+    view.HoldPointContainer = prefab.GetComponent<HoldPointContainer>();
+    view.HoldPoints = new()
+    {
+        prefab.GetChildFromPath("TeaDispenser1/HoldPoint1").transform,
+        prefab.GetChildFromPath("TeaDispenser2/HoldPoint2").transform,
+        prefab.GetChildFromPath("TeaDispenser3/HoldPoint3").transform,
+    };
 }
 ```
