@@ -32,7 +32,7 @@ protected override void OnRegister(Appliance appliance)
     var view = Prefab.AddComponent<FlexibleContainerView>();
 
     // Set the hold points to the game objects that mark the position where items are stored
-    view.Transforms = new()
+    view.Items = new()
     {
         prefab.GetChild("HoldPoint1"), // first item
         prefab.GetChild("HoldPoint2"), // second item
